@@ -45,3 +45,5 @@ python -m unittest discover -s tests -v
 23 synthetic tests passed on Linux using generated dummy credential markers, metadata-only exclusions, relative path/category-only redaction, history/link exclusions, email/path checks, UTF decoding, bounds, cancellation and actual CLI JSON/exit codes. No actual user tokens or private repositories are bundled or scanned by the fixtures. Real Windows/Tk GUI execution has not yet been validated.
 
 MIT license.
+
+Generic secret-like assignment markers in filename components (for example password=…) cause the name and contents to be excluded without opening. Unrecognized identifying names may remain.
