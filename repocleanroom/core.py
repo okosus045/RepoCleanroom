@@ -161,7 +161,7 @@ def line_categories(text: str, config_file=False):
 
 def safe_component(component):
     # Avoid echoing obvious credentials/emails in a filename itself.
-    if EMAIL.search(component) or any(pattern.search(component) for _, pattern in PATTERNS) or HOME_PATH.search(component):
+    if EMAIL.search(component) or any(pattern.search(component) for _, pattern in PATTERNS) or HOME_PATH.search(component) or 'SECRET_LIKE_ASSIGNMENT' in line_categories(component, config_file=True):
         return "<redacted-name>"
     # Generic high-entropy-ish long filename stem: mask conservatively.
     if re.fullmatch(r"[A-Za-z0-9_-]{32,}(?:\.[A-Za-z0-9]{1,8})?", component) and re.search(r"\d", component):
